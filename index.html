@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMEA Term Report Dashboard - Don Vicente Rama Memorial National High School</title>
+    <!-- Chart.js CDN for dynamic visual charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* CSS Color Variables and Theme Setup */
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border-color: #e2e8f0;
+
+            /* Standardized Assessment Quality Descriptor Colors */
+            --advancing: #2ba683;
+            --benchmarking: #3182ce;
+            --connecting: #dd6b20;
+            --developing: #e53e3e;
+            --emerging: #718096;
+        }
+
+        /* General Page Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        .blogger-smea-header {
+            background-color: #1a365d !important;
+            color: #ffffff !important;
+            padding: 25px 20px !important;
+            border-radius: 10px !important;
+            margin: 0 0 25px 0 !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 20px !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        .blogger-smea-header img.school-logo {
+            width: 100px !important;
+            height: 100px !important;
+            min-width: 100px !important;
+            min-height: 100px !important;
+            object-fit: contain !important;
+            background-color: #ffffff !important;
+            padding: 5px !important;
+            border-radius: 50% !important;
+            border: 2px solid #ffffff !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2) !important;
+            margin: 0 !important;
+            display: block !important;
+        }
+
+        .blogger-smea-header .header-details {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 1 !important;
+        }
+
+        .blogger-smea-header h1 {
+            color: #ffffff !important;
+            font-size: 1.6rem !important;
+            font-weight: 700 !important;
+            margin: 0 0 6px 0 !important;
+            padding: 0 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            line-height: 1.2 !important;
+            border: none !important;
+        }
+
+        .blogger-smea-header .address {
+            color: #e2e8f0 !important;
+            font-size: 0.95rem !important;
+            margin: 0 0 10px 0 !important;
+            padding: 0 !important;
+            font-style: italic !important;
+            line-height: 1.3 !important;
+        }
+
+        .blogger-smea-header .report-title {
+            color: #ffffff !important;
+            font-size: 1.05rem !important;
+            font-weight: 600 !important;
+            background: rgba(255, 255, 255, 0.18) !important;
+            display: inline-block !important;
+            padding: 6px 16px !important;
+            border-radius: 20px !important;
+            margin: 4px 0 !important;
+            letter-spacing: 0.5px !important;
+            line-height: 1.2 !important;
+        }
+
+        .blogger-smea-header .meta-info {
+            color: #cbd5e0 !important;
+            font-size: 0.85rem !important;
+            margin-top: 8px !important;
+            line-height: 1.3 !important;
+        }
+
+        /* Informative Actual Enrolees Banner */
+        .actual-enrollees-info {
+            background-color: #ebf8ff;
+            border-left: 5px solid #3182ce;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .actual-enrollees-info:hover {
+            background-color: #e2f1fd;
+        }
+
+        .actual-enrollees-info.dev-unlocked {
+            background-color: #e6fffa;
+            border-left-color: #2ba683;
+        }
+
+        .actual-enrollees-info .info-text {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .actual-enrollees-info .info-number {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e0;
+            transition: all 0.2s ease;
+        }
+
+        .actual-enrollees-info.dev-unlocked .info-number {
+            border-color: #2ba683;
+            color: #276749;
+        }
+
+        /* Filter Controls */
+        .filter-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 200px;
+            flex: 1;
+        }
+
+        .filter-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .filter-group select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            background-color: white;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .print-btn-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-print {
+            background-color: #2b6cb0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-print:hover {
+            background-color: #1a365d;
+        }
+
+        .btn-dev-status {
+            background-color: #718096;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-dev-status.active {
+            background-color: #2ba683;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .metric-card.clickable-card {
+            cursor: pointer;
+        }
+
+        .metric-card.advancing { border-top-color: var(--advancing); }
+        .metric-card.benchmarking { border-top-color: var(--benchmarking); }
+        .metric-card.connecting { border-top-color: var(--connecting); }
+        .metric-card.developing { border-top-color: var(--developing); }
+        .metric-card.emerging { border-top-color: var(--emerging); }
+
+        .metric-card h3 {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .metric-card .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        .metric-card .subvalue {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Charts Section Layout Fix */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .chart-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .chart-card h2 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 320px;
+            width: 100%;
+        }
+
+        /* Data Table Styling */
+        .table-section {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            overflow-x: auto;
+            margin-bottom: 25px;
+        }
+
+        .table-section h2 {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #edf2f7;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .subject-tag {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: var(--primary-color);
+        }
+
+        td.editable-cell {
+            cursor: pointer;
+        }
+
+        td.editable-cell:hover {
+            background-color: #ebf8ff !important;
+        }
+
+        /* Footer */
+        .blogger-smea-footer {
+            background-color: #1a365d !important;
+            color: #ffffff !important;
+            padding: 18px 20px !important;
+            border-radius: 8px !important;
+            margin-top: 25px !important;
+            text-align: center !important;
+            font-size: 0.95rem !important;
+        }
+
+        /* Modal Dialog Styles */
+        .dev-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .dev-modal {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .dev-modal h3 {
+            margin-bottom: 12px;
+            color: var(--primary-color);
+        }
+
+        .input-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .input-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .dev-modal input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .computed-preview {
+            background: #f7fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .dev-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .dev-modal-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .dev-btn-cancel { background: #e2e8f0; color: var(--text-main); }
+        .dev-btn-confirm { background: var(--secondary-color); color: white; }
+
+        @media (max-width: 768px) {
+            .blogger-smea-header {
+                flex-direction: column !important;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="blogger-smea-header">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV7XGJejvLEQgrN74escP7VoKGvZQi25L7A5c3DyeXUyA3JID6pSbLXcF4&s=10" alt="School Logo" class="school-logo">
+        <div class="header-details">
+            <h1>Don Vicente Rama Memorial National High School</h1>
+            <div class="address">Macupa Street, Basak, Cebu City, Philippines 6000</div>
+            <div class="report-title">CONSOLIDATED SMEA TERM REPORT ON ASSESSMENT</div>
+            <div class="meta-info">Region VII | Division of Cebu City | Grade 11 | 1st Term, School Year 2026–2027</div>
+        </div>
+    </header>
+
+    <!-- Controls -->
+    <div class="filter-section">
+        <div class="filter-group">
+            <label for="clusterSelect">Subject Cluster Domain</label>
+            <select id="clusterSelect" onchange="handleClusterChange()">
+                <option value="ALL">All Domain Clusters</option>
+                <option value="Core">Core Subjects</option>
+                <option value="Applied">Applied & Contextualized Subjects</option>
+                <option value="Specialized">Specialized / Track-Specific Subjects</option>
+                <option value="ABM">Specialized Subjects - ABM</option>
+                <option value="TVL">Specialized Subjects - TVL</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="subjectSelect">Individual Subject</label>
+            <select id="subjectSelect" onchange="updateDashboard()">
+                <option value="ALL">All Subjects in Cluster</option>
+            </select>
+        </div>
+
+        <div class="print-btn-container">
+            <button class="btn-dev-status" id="devAuthBadge" onclick="toggleDeveloperSession()">
+                🔒 Developer Mode: Locked
+            </button>
+            <button class="btn-print" onclick="printFullReport()">
+                Print Full Subject Report
+            </button>
+        </div>
+    </div>
+
+    <!-- Official Enrolment Banner -->
+    <div class="actual-enrollees-info" id="enrollees-container" onclick="handleEnrolleeClick()">
+        <span class="info-text" id="enrollees-label">🔒 Actual School Enrolment Official Record (Click to Unlock & Edit):</span>
+        <span class="info-number" id="enrollees-value">Actual Enrollees: 1165 Students</span>
+    </div>
+
+    <!-- Summary Metrics -->
+    <div class="metrics-grid" id="metricsGrid">
+        <div class="metric-card clickable-card" onclick="handleSummaryCardClick()">
+            <h3>TOTAL ENROLLED ✏️</h3>
+            <div class="value" id="mTotal">0</div>
+            <div class="subvalue" id="mGender">M: 0 | F: 0</div>
+        </div>
+        <div class="metric-card advancing">
+            <h3>Advancing (90-100)</h3>
+            <div class="value" id="mAdv">0</div>
+            <div class="subvalue" id="mAdvPct">0%</div>
+        </div>
+        <div class="metric-card benchmarking">
+            <h3>Benchmarking (80-89)</h3>
+            <div class="value" id="mBench">0</div>
+            <div class="subvalue" id="mBenchPct">0%</div>
+        </div>
+        <div class="metric-card connecting">
+            <h3>Connecting (75-79)</h3>
+            <div class="value" id="mConn">0</div>
+            <div class="subvalue" id="mConnPct">0%</div>
+        </div>
+        <div class="metric-card developing">
+            <h3>Developing (65-74)</h3>
+            <div class="value" id="mDev">0</div>
+            <div class="subvalue" id="mDevPct">0%</div>
+        </div>
+        <div class="metric-card emerging">
+            <h3>Emerging (0-64)</h3>
+            <div class="value" id="mEmg">0</div>
+            <div class="subvalue" id="mEmgPct">0%</div>
+        </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h2>Learner Performance Level Distribution</h2>
+            <div class="chart-container">
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h2>Gender Breakdown Across Levels</h2>
+            <div class="chart-container">
+                <canvas id="genderChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-section">
+        <h2>Subject Breakdown Data Table</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Learning Area</th>
+                    <th>Cluster</th>
+                    <th>Enrolment (Col C)</th>
+                    <th>Advancing (90-100)</th>
+                    <th>Benchmarking (80-89)</th>
+                    <th>Connecting (75-79)</th>
+                    <th>Developing (65-74)</th>
+                    <th>Emerging (0-64)</th>
+                </tr>
+            </thead>
+            <tbody id="dataTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Developer Auth Modal -->
+    <div class="dev-modal-overlay" id="devAuthModal">
+        <div class="dev-modal">
+            <h3>🔒 Developer Authentication</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
+                Enter Developer Password:
+            </p>
+            <input type="password" id="devPassInput" placeholder="Enter password...">
+            <div class="dev-modal-actions" style="margin-top:15px;">
+                <button class="dev-modal-btn dev-btn-cancel" onclick="closeDevAuthModal()">Cancel</button>
+                <button class="dev-modal-btn dev-btn-confirm" onclick="verifyDeveloperPassword()">Authenticate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Male/Female Edit Modal -->
+    <div class="dev-modal-overlay" id="devEditModal">
+        <div class="dev-modal">
+            <h3>✏️ Adjust Male & Female Enrolment</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;" id="editingSubjectLabel">
+                Subject: -
+            </p>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="devMaleInput">Male (M:)</label>
+                    <input type="number" id="devMaleInput" min="0" value="0" oninput="calculateLiveTotal()">
+                </div>
+                <div class="input-group">
+                    <label for="devFemaleInput">Female (F:)</label>
+                    <input type="number" id="devFemaleInput" min="0" value="0" oninput="calculateLiveTotal()">
+                </div>
+            </div>
+            <div class="computed-preview">
+                Computed Total Enrolment: <span id="previewTotal">0</span>
+            </div>
+            <div class="dev-modal-actions">
+                <button class="dev-modal-btn dev-btn-cancel" onclick="closeDevEditModal()">Cancel</button>
+                <button class="dev-modal-btn dev-btn-confirm" onclick="applyEnrolmentUpdate()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="blogger-smea-footer">
+        <p>Prepared by: Mhuddy T. Dagatan | Copyright 2026</p>
+    </footer>
+
+    <script>
+        const DEV_PASS_REQUIRED = "P@55w0rd1234";
+        let isDeveloperAuthenticated = false;
+        let activeEditIndex = null;
+
+        const rawData = [
+            { id: "garments_artisanry", name: "Garments Artisanry", cluster: "TVL", male: 11, female: 16, total: 27, advM: 4, advF: 8, advT: 12, benM: 6, benF: 6, benT: 12, conM: 1, conF: 2, conT: 3, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "chemistry_1", name: "Chemistry 1", cluster: "Specialized", male: 13, female: 40, total: 53, advM: 9, advF: 8, advT: 17, benM: 4, benF: 31, benT: 35, conM: 0, conF: 1, conT: 1, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "earth_space_science_1", name: "Earth and Space Science 1", cluster: "Specialized", male: 10, female: 39, total: 49, advM: 4, advF: 25, advT: 29, benM: 3, benF: 12, benT: 15, conM: 3, conF: 2, conT: 5, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "finite_math_1", name: "Finite Mathematics 1", cluster: "Specialized", male: 73, female: 29, total: 102, advM: 2, advF: 2, advT: 4, benM: 65, benF: 27, benT: 92, conM: 6, conF: 0, conT: 6, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "bus_1_basic_acct", name: "Business 1 (Basic Accounting)", cluster: "ABM", male: 36, female: 71, total: 107, advM: 4, advF: 15, advT: 19, benM: 29, benF: 55, benT: 84, conM: 3, conF: 1, conT: 4, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "life_career_skills", name: "Life and Career Skills", cluster: "Applied", male: 571, female: 525, total: 1096, advM: 175, advF: 255, advT: 430, benM: 265, benF: 216, benT: 481, conM: 104, conF: 46, conT: 150, devM: 8, devF: 6, devT: 12, emgM: 1, emgF: 0, emgT: 1 },
+            { id: "kasaysayan_lipunan", name: "Pag-aaral ng Kasaysayan at Lipunang Pilipino", cluster: "Core", male: 506, female: 507, total: 1013, advM: 104, advF: 225, advT: 329, benM: 201, benF: 216, benT: 417, conM: 146, conF: 57, conT: 203, devM: 34, devF: 9, devT: 43, emgM: 13, emgF: 0, emgT: 13 },
+            { id: "general_sciences", name: "General Sciences", cluster: "Core", male: 464, female: 426, total: 890, advM: 126, advF: 165, advT: 291, benM: 221, benF: 200, benT: 421, conM: 99, conF: 49, conT: 148, devM: 32, devF: 5, devT: 32, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "gen_math", name: "General Mathematics", cluster: "Core", male: 590, female: 575, total: 1165, advM: 43, advF: 54, advT: 97, benM: 229, benF: 294, benT: 523, conM: 291, conF: 218, conT: 509, devM: 26, devF: 11, devT: 36, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "mabisang_komunikasyon", name: "Mabisang Komunikasyon", cluster: "Core", male: 614, female: 585, total: 1199, advM: 317, advF: 463, advT: 759, benM: 220, benF: 113, benT: 333, conM: 42, conF: 4, conT: 46, devM: 6, devF: 1, devT: 7, emgM: 1, emgF: 0, emgT: 1 }
+        ];
+
+        let chartPerformance = null;
+        let chartGender = null;
+
+        window.onload = function() {
+            populateSubjectSelect();
+            initCharts();
+            updateDashboard();
+        };
+
+        function handleClusterChange() {
+            populateSubjectSelect();
+            updateDashboard();
+        }
+
+        function populateSubjectSelect() {
+            const cluster = document.getElementById('clusterSelect').value;
+            const subjectSelect = document.getElementById('subjectSelect');
+
+            subjectSelect.innerHTML = '<option value="ALL">All Subjects in Cluster</option>';
+
+            const filtered = cluster === "ALL" 
+                ? rawData 
+                : rawData.filter(d => d.cluster === cluster);
+
+            filtered.forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub.id;
+                opt.textContent = sub.name;
+                subjectSelect.appendChild(opt);
+            });
+        }
+
+        function getFilteredData() {
+            const cluster = document.getElementById('clusterSelect').value;
+            const subjectId = document.getElementById('subjectSelect').value;
+
+            return rawData.filter(d => {
+                const matchCluster = (cluster === "ALL" || d.cluster === cluster);
+                const matchSubject = (subjectId === "ALL" || d.id === subjectId);
+                return matchCluster && matchSubject;
+            });
+        }
+
+        function updateDashboard() {
+            const clusterVal = document.getElementById('clusterSelect').value;
+            const subjectVal = document.getElementById('subjectSelect').value;
+            const metricsGrid = document.getElementById('metricsGrid');
+
+            metricsGrid.style.display = (clusterVal === "ALL" && subjectVal === "ALL") ? "none" : "grid";
+
+            const data = getFilteredData();
+
+            const totals = data.reduce((acc, curr) => {
+                acc.total += curr.total;
+                acc.male += curr.male;
+                acc.female += curr.female;
+                acc.advT += curr.advT; acc.advM += curr.advM; acc.advF += curr.advF;
+                acc.benT += curr.benT; acc.benM += curr.benM; acc.benF += curr.benF;
+                acc.conT += curr.conT; acc.conM += curr.conM; acc.conF += curr.conF;
+                acc.devT += curr.devT; acc.devM += curr.devM; acc.devF += curr.devF;
+                acc.emgT += curr.emgT; acc.emgM += curr.emgM; acc.emgF += curr.emgF;
+                return acc;
+            }, {
+                total: 0, male: 0, female: 0,
+                advT: 0, advM: 0, advF: 0,
+                benT: 0, benM: 0, benF: 0,
+                conT: 0, conM: 0, conF: 0,
+                devT: 0, devM: 0, devF: 0,
+                emgT: 0, emgM: 0, emgF: 0
+            });
+
+            const totalDisplay = totals.total;
+            const calcPct = (val) => totalDisplay > 0 ? ((val / totalDisplay) * 100).toFixed(1) + '%' : '0%';
+
+            document.getElementById('mTotal').innerText = totalDisplay.toLocaleString();
+            document.getElementById('mGender').innerText = `M: ${totals.male.toLocaleString()} | F: ${totals.female.toLocaleString()}`;
+            document.getElementById('mAdv').innerText = totals.advT.toLocaleString();
+            document.getElementById('mAdvPct').innerText = calcPct(totals.advT);
+            document.getElementById('mBench').innerText = totals.benT.toLocaleString();
+            document.getElementById('mBenchPct').innerText = calcPct(totals.benT);
+            document.getElementById('mConn').innerText = totals.conT.toLocaleString();
+            document.getElementById('mConnPct').innerText = calcPct(totals.conT);
+            document.getElementById('mDev').innerText = totals.devT.toLocaleString();
+            document.getElementById('mDevPct').innerText = calcPct(totals.devT);
+            document.getElementById('mEmg').innerText = totals.emgT.toLocaleString();
+            document.getElementById('mEmgPct').innerText = calcPct(totals.emgT);
+
+            updateCharts(totals);
+            updateTable(data);
+        }
+
+        function initCharts() {
+            const ctxPerf = document.getElementById('performanceChart').getContext('2d');
+            chartPerformance = new Chart(ctxPerf, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Advancing (90-100)', 'Benchmarking (80-89)', 'Connecting (75-79)', 'Developing (65-74)', 'Emerging (0-64)'],
+                    datasets: [{
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: ['#2ba683', '#3182ce', '#dd6b20', '#e53e3e', '#718096']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            const ctxGender = document.getElementById('genderChart').getContext('2d');
+            chartGender = new Chart(ctxGender, {
+                type: 'bar',
+                data: {
+                    labels: ['Advancing', 'Benchmarking', 'Connecting', 'Developing', 'Emerging'],
+                    datasets: [
+                        { label: 'Male', data: [0, 0, 0, 0, 0], backgroundColor: '#3182ce' },
+                        { label: 'Female', data: [0, 0, 0, 0, 0], backgroundColor: '#d69e2e' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } },
+                    scales: {
+                        x: { stacked: false },
+                        y: { stacked: false, beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function updateCharts(totals) {
+            if (!chartPerformance || !chartGender) return;
+
+            chartPerformance.data.datasets[0].data = [
+                totals.advT, totals.benT, totals.conT, totals.devT, totals.emgT
+            ];
+            chartPerformance.update();
+
+            chartGender.data.datasets[0].data = [
+                totals.advM, totals.benM, totals.conM, totals.devM, totals.emgM
+            ];
+            chartGender.data.datasets[1].data = [
+                totals.advF, totals.benF, totals.conF, totals.devF, totals.emgF
+            ];
+            chartGender.update();
+        }
+
+        function updateTable(data) {
+            const tbody = document.getElementById('dataTableBody');
+            tbody.innerHTML = '';
+
+            data.forEach((row) => {
+                const rawIdx = rawData.findIndex(r => r.id === row.id);
+                const tr = document.createElement('tr');
+
+                tr.innerHTML = `
+                    <td style="text-align: left; font-weight: 600;">${row.name}</td>
+                    <td><span class="subject-tag">${row.cluster}</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(${rawIdx})">
+                        <strong>${row.total}</strong> <br><small style="color: var(--text-muted)">(M:${row.male} | F:${row.female})</small>
+                    </td>
+                    <td><strong>${row.advT}</strong> <small>(${row.total > 0 ? ((row.advT/row.total)*100).toFixed(1) : 0}%)</small></td>
+                    <td><strong>${row.benT}</strong> <small>(${row.total > 0 ? ((row.benT/row.total)*100).toFixed(1) : 0}%)</small></td>
+                    <td><strong>${row.conT}</strong> <small>(${row.total > 0 ? ((row.conT/row.total)*100).toFixed(1) : 0}%)</small></td>
+                    <td><strong>${row.devT}</strong> <small>(${row.total > 0 ? ((row.devT/row.total)*100).toFixed(1) : 0}%)</small></td>
+                    <td><strong>${row.emgT}</strong> <small>(${row.total > 0 ? ((row.emgT/row.total)*100).toFixed(1) : 0}%)</small></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function toggleDeveloperSession() {
+            if (isDeveloperAuthenticated) {
+                isDeveloperAuthenticated = false;
+                updateDeveloperUINavigation();
+                alert('Developer session locked.');
+            } else {
+                openDevAuthModal();
+            }
+        }
+
+        function handleCellClick(index) {
+            if (index < 0 || index >= rawData.length) return;
+            activeEditIndex = index;
+            if (!isDeveloperAuthenticated) {
+                openDevAuthModal();
+            } else {
+                openDevEditModal(index);
+            }
+        }
+
+        function handleSummaryCardClick() { handleCellClick(0); }
+
+        function openDevAuthModal() {
+            document.getElementById('devPassInput').value = '';
+            document.getElementById('devAuthModal').style.display = 'flex';
+            document.getElementById('devPassInput').focus();
+        }
+
+        function closeDevAuthModal() { document.getElementById('devAuthModal').style.display = 'none'; }
+
+        function verifyDeveloperPassword() {
+            const enteredPass = document.getElementById('devPassInput').value;
+            if (enteredPass === DEV_PASS_REQUIRED) {
+                isDeveloperAuthenticated = true;
+                updateDeveloperUINavigation();
+                closeDevAuthModal();
+                if (activeEditIndex !== null) openDevEditModal(activeEditIndex);
+            } else {
+                alert('❌ Invalid Developer Password.');
+                document.getElementById('devPassInput').value = '';
+            }
+        }
+
+        function openDevEditModal(index) {
+            const target = rawData[index];
+            document.getElementById('editingSubjectLabel').innerText = `Subject: ${target.name}`;
+            document.getElementById('devMaleInput').value = target.male;
+            document.getElementById('devFemaleInput').value = target.female;
+            calculateLiveTotal();
+            document.getElementById('devEditModal').style.display = 'flex';
+            document.getElementById('devMaleInput').focus();
+        }
+
+        function calculateLiveTotal() {
+            const m = parseInt(document.getElementById('devMaleInput').value, 10) || 0;
+            const f = parseInt(document.getElementById('devFemaleInput').value, 10) || 0;
+            document.getElementById('previewTotal').innerText = (m + f).toLocaleString();
+        }
+
+        function closeDevEditModal() {
+            document.getElementById('devEditModal').style.display = 'none';
+            activeEditIndex = null;
+        }
+
+        function applyEnrolmentUpdate() {
+            if (activeEditIndex === null) return;
+            const newMale = parseInt(document.getElementById('devMaleInput').value, 10);
+            const newFemale = parseInt(document.getElementById('devFemaleInput').value, 10);
+            if (isNaN(newMale) || newMale < 0 || isNaN(newFemale) || newFemale < 0) {
+                alert('Please enter valid positive numbers.');
+                return;
+            }
+            const target = rawData[activeEditIndex];
+            target.male = newMale;
+            target.female = newFemale;
+            target.total = newMale + newFemale;
+            closeDevEditModal();
+            updateDashboard();
+        }
+
+        function updateDeveloperUINavigation() {
+            const badge = document.getElementById('devAuthBadge');
+            if (isDeveloperAuthenticated) {
+                badge.classList.add('active');
+                badge.innerText = '🔓 Developer Mode: Unlocked';
+            } else {
+                badge.classList.remove('active');
+                badge.innerText = '🔒 Developer Mode: Locked';
+            }
+        }
+
+        function printFullReport() {
+            document.getElementById('clusterSelect').value = 'ALL';
+            populateSubjectSelect();
+            document.getElementById('subjectSelect').value = 'ALL';
+            updateDashboard();
+            setTimeout(() => { window.print(); }, 300);
+        }
+
+        function handleEnrolleeClick() {
+            if (!isDeveloperAuthenticated) openDevAuthModal();
+        }
+    </script>
+</body>
+</html>

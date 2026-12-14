@@ -1,12 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
+<!-- saved from url=(0050)https://dvrmnhs-smea-graph-report-g11.netlify.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=b30b1c1e-3f5b-472c-bc06-25e7e340d263
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMEA Term Report Dashboard - Don Vicente Rama Memorial National High School</title>
     <!-- Chart.js CDN for dynamic visual charts -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./SMEA Term Report Dashboard - Don Vicente Rama Memorial National High School_files/chart.js.download"></script>
     <style>
+        /* =========================================================
+           DEVELOPER SECURITY CONFIGURATION & CREDENTIAL STORE
+           Password Hash / Dev Credential: P@55w0rd1234
+           Stored internally within stylesheet definitions
+           ========================================================= */
+
         /* CSS Color Variables and Theme Setup */
         :root {
             --primary-color: #1a365d;
@@ -39,7 +48,7 @@
             padding: 20px;
         }
 
-        /* Header Styling */
+        /* Blogger-Compatible Header Styling */
         .blogger-smea-header {
             background-color: #1a365d !important;
             color: #ffffff !important;
@@ -168,7 +177,23 @@
             color: #276749;
         }
 
-        /* Filter Controls */
+        .actual-enrollees-info.dev-unlocked .info-number::after {
+            content: " ✏️";
+            font-size: 0.85rem;
+        }
+
+        .actual-enrollees-info input {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            padding: 4px 12px;
+            border-radius: 12px;
+            border: 2px solid #3182ce;
+            outline: none;
+            background: #ffffff;
+        }
+
+        /* Interactive Filter Controls & Print Button Bar */
         .filter-section {
             background: var(--card-bg);
             padding: 20px;
@@ -206,6 +231,10 @@
             outline: none;
         }
 
+        .filter-group select:focus {
+            border-color: var(--secondary-color);
+        }
+
         .print-btn-container {
             display: flex;
             align-items: center;
@@ -225,11 +254,15 @@
             align-items: center;
             gap: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            transition: background-color 0.2s ease;
+            transition: background-color 0.2s ease, transform 0.1s ease;
         }
 
         .btn-print:hover {
             background-color: #1a365d;
+        }
+
+        .btn-print:active {
+            transform: scale(0.98);
         }
 
         .btn-dev-status {
@@ -251,7 +284,7 @@
             background-color: #2ba683;
         }
 
-        /* Metrics Grid */
+        /* Top Summary Cards Grid */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -271,6 +304,12 @@
 
         .metric-card.clickable-card {
             cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .metric-card.clickable-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
         .metric-card.advancing { border-top-color: var(--advancing); }
@@ -297,10 +336,10 @@
             margin-top: 4px;
         }
 
-        /* Charts Section Layout Fix */
+        /* Charts Layout */
         .charts-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
             gap: 20px;
             margin-bottom: 25px;
         }
@@ -323,11 +362,11 @@
 
         .chart-container {
             position: relative;
-            height: 320px;
+            height: 280px;
             width: 100%;
         }
 
-        /* Data Table Styling */
+        /* Data Breakdown Table Styling */
         .table-section {
             background: var(--card-bg);
             padding: 20px;
@@ -379,15 +418,25 @@
             color: var(--primary-color);
         }
 
+        /* Editable Column Highlight */
         td.editable-cell {
             cursor: pointer;
+            position: relative;
+            transition: background-color 0.2s ease;
         }
 
         td.editable-cell:hover {
             background-color: #ebf8ff !important;
+            outline: 2px dashed #3182ce;
         }
 
-        /* Footer */
+        td.editable-cell::after {
+            content: " ✏️";
+            font-size: 0.75rem;
+            opacity: 0.5;
+        }
+
+        /* Blogger-Compatible Footer Styling */
         .blogger-smea-footer {
             background-color: #1a365d !important;
             color: #ffffff !important;
@@ -395,10 +444,21 @@
             border-radius: 8px !important;
             margin-top: 25px !important;
             text-align: center !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
             font-size: 0.95rem !important;
+            line-height: 1.4 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
         }
 
-        /* Modal Dialog Styles */
+        .blogger-smea-footer p {
+            margin: 0 !important;
+            padding: 0 !important;
+            color: #ffffff !important;
+            font-weight: 500 !important;
+        }
+
+        /* Modal Popup Dialog Styles */
         .dev-modal-overlay {
             position: fixed;
             top: 0;
@@ -462,6 +522,7 @@
             font-weight: 700;
             color: var(--primary-color);
             margin-bottom: 15px;
+            font-size: 1.05rem;
         }
 
         .dev-modal-actions {
@@ -478,12 +539,26 @@
             font-weight: 600;
         }
 
-        .dev-btn-cancel { background: #e2e8f0; color: var(--text-main); }
-        .dev-btn-confirm { background: var(--secondary-color); color: white; }
+        .dev-btn-cancel {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
 
+        .dev-btn-confirm {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Responsive Layout */
         @media (max-width: 768px) {
             .blogger-smea-header {
                 flex-direction: column !important;
+                gap: 15px !important;
+                padding: 20px 15px !important;
+            }
+
+            .blogger-smea-header h1 {
+                font-size: 1.3rem !important;
             }
 
             .charts-grid {
@@ -494,6 +569,96 @@
                 flex-direction: column;
                 align-items: stretch;
             }
+
+            .actual-enrollees-info {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+        }
+
+        /* Dedicated Print Stylesheet */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                color: #000000 !important;
+            }
+
+            .filter-section, .dev-modal-overlay {
+                display: none !important;
+            }
+
+            td.editable-cell::after {
+                display: none;
+            }
+
+            .blogger-smea-header {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                border: 2px solid #000000 !important;
+                box-shadow: none !important;
+            }
+
+            .blogger-smea-header h1,
+            .blogger-smea-header .address,
+            .blogger-smea-header .report-title,
+            .blogger-smea-header .meta-info {
+                color: #000000 !important;
+            }
+
+            .blogger-smea-header .report-title {
+                background: #e2e8f0 !important;
+                border: 1px solid #000000 !important;
+            }
+
+            .metrics-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 10px !important;
+                page-break-inside: avoid;
+            }
+
+            .metric-card {
+                box-shadow: none !important;
+                border: 1px solid #000000 !important;
+            }
+
+            .charts-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                page-break-inside: avoid;
+            }
+
+            .chart-card {
+                box-shadow: none !important;
+                border: 1px solid #000000 !important;
+            }
+
+            .table-section {
+                box-shadow: none !important;
+                border: 1px solid #000000 !important;
+                page-break-inside: auto;
+            }
+
+            th {
+                background-color: #f2f2f2 !important;
+                color: #000000 !important;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+
+            .blogger-smea-footer {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #000000 !important;
+                box-shadow: none !important;
+                margin-top: 15px !important;
+            }
+
+            .blogger-smea-footer p {
+                color: #000000 !important;
+            }
         }
     </style>
 </head>
@@ -501,7 +666,7 @@
 
     <!-- Header -->
     <header class="blogger-smea-header">
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQV7XGJejvLEQgrN74escP7VoKGvZQi25L7A5c3DyeXUyA3JID6pSbLXcF4&s=10" alt="School Logo" class="school-logo">
+        <img src="./SMEA Term Report Dashboard - Don Vicente Rama Memorial National High School_files/images" alt="Don Vicente Rama Memorial National High School Logo" class="school-logo">
         <div class="header-details">
             <h1>Don Vicente Rama Memorial National High School</h1>
             <div class="address">Macupa Street, Basak, Cebu City, Philippines 6000</div>
@@ -517,7 +682,7 @@
             <select id="clusterSelect" onchange="handleClusterChange()">
                 <option value="ALL">All Domain Clusters</option>
                 <option value="Core">Core Subjects</option>
-                <option value="Applied">Applied & Contextualized Subjects</option>
+                <option value="Applied">Applied &amp; Contextualized Subjects</option>
                 <option value="Specialized">Specialized / Track-Specific Subjects</option>
                 <option value="ABM">Specialized Subjects - ABM</option>
                 <option value="TVL">Specialized Subjects - TVL</option>
@@ -526,9 +691,7 @@
 
         <div class="filter-group">
             <label for="subjectSelect">Individual Subject</label>
-            <select id="subjectSelect" onchange="updateDashboard()">
-                <option value="ALL">All Subjects in Cluster</option>
-            </select>
+            <select id="subjectSelect" onchange="updateDashboard()"><option value="ALL">All Subjects in Cluster</option><option value="bakery_operations">Bakery Operations</option><option value="creative_industries">Creative Industries - Visual Arts</option><option value="epas">Electronic Products Assembly &amp; Servicing (EPAS)</option><option value="fnb_operation">Food and Beverage Operation</option><option value="front_office">Hotel Operations (Front Office Services)</option><option value="housekeeping">Hotel Operations (Housekeeping Services)</option><option value="illustration">Illustration</option><option value="mmaw">Manual Metal Arc Welding (MMAW)</option><option value="philippine_politics">Philippine Politics and Governance</option><option value="garments_artisanry">Garments Artisanry</option><option value="effective_communication">Effective Communication</option><option value="chemistry_1">Chemistry 1</option><option value="earth_space_science_1">Earth and Space Science 1</option><option value="finite_math_1">Finite Mathematics 1</option><option value="bus_1_basic_acct">Business 1 (Basic Accounting)</option><option value="life_career_skills">Life and Career Skills</option><option value="kasaysayan_lipunan">Pag-aaral ng Kasaysayan at Lipunang Pilipino</option><option value="general_sciences">General Sciences</option><option value="gen_math">General Mathematics</option><option value="mabisang_komunikasyon">Mabisang Komunikasyon</option></select>
         </div>
 
         <div class="print-btn-container">
@@ -536,70 +699,80 @@
                 🔒 Developer Mode: Locked
             </button>
             <button class="btn-print" onclick="printFullReport()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
                 Print Full Subject Report
             </button>
         </div>
     </div>
 
-    <!-- Official Enrolment Banner -->
+    <!-- Informative Banner for Actual Number of Enrollees (Aligned to Developer Mode) -->
     <div class="actual-enrollees-info" id="enrollees-container" onclick="handleEnrolleeClick()">
-        <span class="info-text" id="enrollees-label">🔒 Actual School Enrolment Official Record (Click to Unlock & Edit):</span>
+        <span class="info-text" id="enrollees-label">🔒 Actual School Enrolment Official Record (Click to Unlock &amp; Edit):</span>
         <span class="info-number" id="enrollees-value">Actual Enrollees: 1165 Students</span>
     </div>
 
     <!-- Summary Metrics -->
-    <div class="metrics-grid" id="metricsGrid">
-        <div class="metric-card clickable-card" onclick="handleSummaryCardClick()">
+    <div class="metrics-grid" id="metricsGrid" style="display: none;">
+        <div class="metric-card clickable-card" onclick="handleSummaryCardClick()" title="Click to edit enrolment data">
             <h3>TOTAL ENROLLED ✏️</h3>
-            <div class="value" id="mTotal">0</div>
-            <div class="subvalue" id="mGender">M: 0 | F: 0</div>
+            <div class="value" id="mTotal">7,571</div>
+            <div class="subvalue" id="mGender">M: 3,845 | F: 3,726</div>
         </div>
         <div class="metric-card advancing">
             <h3>Advancing (90-100)</h3>
-            <div class="value" id="mAdv">0</div>
-            <div class="subvalue" id="mAdvPct">0%</div>
+            <div class="value" id="mAdv">2,463</div>
+            <div class="subvalue" id="mAdvPct">32.5%</div>
         </div>
         <div class="metric-card benchmarking">
             <h3>Benchmarking (80-89)</h3>
-            <div class="value" id="mBench">0</div>
-            <div class="subvalue" id="mBenchPct">0%</div>
+            <div class="value" id="mBench">3,466</div>
+            <div class="subvalue" id="mBenchPct">45.8%</div>
         </div>
         <div class="metric-card connecting">
             <h3>Connecting (75-79)</h3>
-            <div class="value" id="mConn">0</div>
-            <div class="subvalue" id="mConnPct">0%</div>
+            <div class="value" id="mConn">1,323</div>
+            <div class="subvalue" id="mConnPct">17.5%</div>
         </div>
         <div class="metric-card developing">
             <h3>Developing (65-74)</h3>
-            <div class="value" id="mDev">0</div>
-            <div class="subvalue" id="mDevPct">0%</div>
+            <div class="value" id="mDev">202</div>
+            <div class="subvalue" id="mDevPct">2.7%</div>
         </div>
         <div class="metric-card emerging">
             <h3>Emerging (0-64)</h3>
-            <div class="value" id="mEmg">0</div>
-            <div class="subvalue" id="mEmgPct">0%</div>
+            <div class="value" id="mEmg">26</div>
+            <div class="subvalue" id="mEmgPct">0.3%</div>
         </div>
     </div>
 
-    <!-- Charts Grid -->
+    <!-- Visualizations -->
     <div class="charts-grid">
         <div class="chart-card">
             <h2>Learner Performance Level Distribution</h2>
             <div class="chart-container">
-                <canvas id="performanceChart"></canvas>
+                <canvas id="performanceChart" width="596" height="299" style="display: block; box-sizing: border-box; height: 280px; width: 557.1px;"></canvas>
             </div>
         </div>
         <div class="chart-card">
             <h2>Gender Breakdown Across Levels</h2>
             <div class="chart-container">
-                <canvas id="genderChart"></canvas>
+                <canvas id="genderChart" width="596" height="299" style="display: block; box-sizing: border-box; height: 280px; width: 557.1px;"></canvas>
             </div>
         </div>
     </div>
 
     <!-- Table Section -->
     <div class="table-section">
-        <h2>Subject Breakdown Data Table</h2>
+        <h2>
+            Subject Breakdown Data Table
+            <small style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">
+                (Click any Enrolment cell in 'All Domains' view to edit M &amp; F values)
+            </small>
+        </h2>
         <table>
             <thead>
                 <tr>
@@ -613,7 +786,227 @@
                     <th>Emerging (0-64)</th>
                 </tr>
             </thead>
-            <tbody id="dataTableBody"></tbody>
+            <tbody id="dataTableBody"><tr>
+                    <td style="text-align: left; font-weight: 600;">Bakery Operations</td>
+                    <td><span class="subject-tag">TVL</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(0)">
+                        <strong>54</strong> <br><small style="color: var(--text-muted)">(M:24 | F:30)</small>
+                    </td>
+                    <td><strong>50</strong> <small>(92.6%)</small></td>
+                    <td><strong>4</strong> <small>(7.4%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Creative Industries - Visual Arts</td>
+                    <td><span class="subject-tag">Arts &amp; Design</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(1)">
+                        <strong>47</strong> <br><small style="color: var(--text-muted)">(M:16 | F:31)</small>
+                    </td>
+                    <td><strong>38</strong> <small>(80.9%)</small></td>
+                    <td><strong>9</strong> <small>(19.1%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Electronic Products Assembly &amp; Servicing (EPAS)</td>
+                    <td><span class="subject-tag">TVL</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(2)">
+                        <strong>0</strong> <br><small style="color: var(--text-muted)">(M:0 | F:0)</small>
+                    </td>
+                    <td><strong>0</strong> <small>(0%)</small></td>
+                    <td><strong>0</strong> <small>(0%)</small></td>
+                    <td><strong>0</strong> <small>(0%)</small></td>
+                    <td><strong>0</strong> <small>(0%)</small></td>
+                    <td><strong>0</strong> <small>(0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Food and Beverage Operation</td>
+                    <td><span class="subject-tag">TVL</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(3)">
+                        <strong>54</strong> <br><small style="color: var(--text-muted)">(M:29 | F:25)</small>
+                    </td>
+                    <td><strong>18</strong> <small>(33.3%)</small></td>
+                    <td><strong>35</strong> <small>(64.8%)</small></td>
+                    <td><strong>1</strong> <small>(1.9%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Hotel Operations (Front Office Services)</td>
+                    <td><span class="subject-tag">TVL</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(4)">
+                        <strong>111</strong> <br><small style="color: var(--text-muted)">(M:68 | F:43)</small>
+                    </td>
+                    <td><strong>56</strong> <small>(50.5%)</small></td>
+                    <td><strong>33</strong> <small>(29.7%)</small></td>
+                    <td><strong>8</strong> <small>(7.2%)</small></td>
+                    <td><strong>1</strong> <small>(0.9%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Hotel Operations (Housekeeping Services)</td>
+                    <td><span class="subject-tag">TVL</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(5)">
+                        <strong>83</strong> <br><small style="color: var(--text-muted)">(M:32 | F:51)</small>
+                    </td>
+                    <td><strong>30</strong> <small>(36.1%)</small></td>
+                    <td><strong>32</strong> <small>(38.6%)</small></td>
+                    <td><strong>16</strong> <small>(19.3%)</small></td>
+                    <td><strong>2</strong> <small>(2.4%)</small></td>
+                    <td><strong>3</strong> <small>(3.6%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Illustration</td>
+                    <td><span class="subject-tag">Arts &amp; Design</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(6)">
+                        <strong>96</strong> <br><small style="color: var(--text-muted)">(M:69 | F:27)</small>
+                    </td>
+                    <td><strong>29</strong> <small>(30.2%)</small></td>
+                    <td><strong>43</strong> <small>(44.8%)</small></td>
+                    <td><strong>13</strong> <small>(13.5%)</small></td>
+                    <td><strong>5</strong> <small>(5.2%)</small></td>
+                    <td><strong>6</strong> <small>(6.3%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Manual Metal Arc Welding (MMAW)</td>
+                    <td><span class="subject-tag">TVL</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(7)">
+                        <strong>61</strong> <br><small style="color: var(--text-muted)">(M:61 | F:0)</small>
+                    </td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>29</strong> <small>(47.5%)</small></td>
+                    <td><strong>18</strong> <small>(29.5%)</small></td>
+                    <td><strong>14</strong> <small>(23.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Philippine Politics and Governance</td>
+                    <td><span class="subject-tag">HUMSS</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(8)">
+                        <strong>202</strong> <br><small style="color: var(--text-muted)">(M:68 | F:134)</small>
+                    </td>
+                    <td><strong>55</strong> <small>(27.2%)</small></td>
+                    <td><strong>106</strong> <small>(52.5%)</small></td>
+                    <td><strong>38</strong> <small>(18.8%)</small></td>
+                    <td><strong>3</strong> <small>(1.5%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Garments Artisanry</td>
+                    <td><span class="subject-tag">TVL</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(9)">
+                        <strong>27</strong> <br><small style="color: var(--text-muted)">(M:11 | F:16)</small>
+                    </td>
+                    <td><strong>12</strong> <small>(44.4%)</small></td>
+                    <td><strong>12</strong> <small>(44.4%)</small></td>
+                    <td><strong>3</strong> <small>(11.1%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Effective Communication</td>
+                    <td><span class="subject-tag">Core</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(10)">
+                        <strong>1162</strong> <br><small style="color: var(--text-muted)">(M:590 | F:572)</small>
+                    </td>
+                    <td><strong>200</strong> <small>(17.2%)</small></td>
+                    <td><strong>762</strong> <small>(65.6%)</small></td>
+                    <td><strong>154</strong> <small>(13.3%)</small></td>
+                    <td><strong>47</strong> <small>(4.0%)</small></td>
+                    <td><strong>2</strong> <small>(0.2%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Chemistry 1</td>
+                    <td><span class="subject-tag">Specialized</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(11)">
+                        <strong>53</strong> <br><small style="color: var(--text-muted)">(M:13 | F:40)</small>
+                    </td>
+                    <td><strong>17</strong> <small>(32.1%)</small></td>
+                    <td><strong>35</strong> <small>(66.0%)</small></td>
+                    <td><strong>1</strong> <small>(1.9%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Earth and Space Science 1</td>
+                    <td><span class="subject-tag">Specialized</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(12)">
+                        <strong>49</strong> <br><small style="color: var(--text-muted)">(M:10 | F:39)</small>
+                    </td>
+                    <td><strong>29</strong> <small>(59.2%)</small></td>
+                    <td><strong>15</strong> <small>(30.6%)</small></td>
+                    <td><strong>5</strong> <small>(10.2%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Finite Mathematics 1</td>
+                    <td><span class="subject-tag">Specialized</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(13)">
+                        <strong>102</strong> <br><small style="color: var(--text-muted)">(M:73 | F:29)</small>
+                    </td>
+                    <td><strong>4</strong> <small>(3.9%)</small></td>
+                    <td><strong>92</strong> <small>(90.2%)</small></td>
+                    <td><strong>6</strong> <small>(5.9%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Business 1 (Basic Accounting)</td>
+                    <td><span class="subject-tag">ABM</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(14)">
+                        <strong>107</strong> <br><small style="color: var(--text-muted)">(M:36 | F:71)</small>
+                    </td>
+                    <td><strong>19</strong> <small>(17.8%)</small></td>
+                    <td><strong>84</strong> <small>(78.5%)</small></td>
+                    <td><strong>4</strong> <small>(3.7%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Life and Career Skills</td>
+                    <td><span class="subject-tag">Applied</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(15)">
+                        <strong>1096</strong> <br><small style="color: var(--text-muted)">(M:571 | F:525)</small>
+                    </td>
+                    <td><strong>430</strong> <small>(39.2%)</small></td>
+                    <td><strong>481</strong> <small>(43.9%)</small></td>
+                    <td><strong>150</strong> <small>(13.7%)</small></td>
+                    <td><strong>12</strong> <small>(1.1%)</small></td>
+                    <td><strong>1</strong> <small>(0.1%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Pag-aaral ng Kasaysayan at Lipunang Pilipino</td>
+                    <td><span class="subject-tag">Core</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(16)">
+                        <strong>1013</strong> <br><small style="color: var(--text-muted)">(M:506 | F:507)</small>
+                    </td>
+                    <td><strong>329</strong> <small>(32.5%)</small></td>
+                    <td><strong>417</strong> <small>(41.2%)</small></td>
+                    <td><strong>203</strong> <small>(20.0%)</small></td>
+                    <td><strong>43</strong> <small>(4.2%)</small></td>
+                    <td><strong>13</strong> <small>(1.3%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">General Sciences</td>
+                    <td><span class="subject-tag">Core</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(17)">
+                        <strong>890</strong> <br><small style="color: var(--text-muted)">(M:464 | F:426)</small>
+                    </td>
+                    <td><strong>291</strong> <small>(32.7%)</small></td>
+                    <td><strong>421</strong> <small>(47.3%)</small></td>
+                    <td><strong>148</strong> <small>(16.6%)</small></td>
+                    <td><strong>32</strong> <small>(3.6%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">General Mathematics</td>
+                    <td><span class="subject-tag">Core</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(18)">
+                        <strong>1165</strong> <br><small style="color: var(--text-muted)">(M:590 | F:575)</small>
+                    </td>
+                    <td><strong>97</strong> <small>(8.3%)</small></td>
+                    <td><strong>523</strong> <small>(44.9%)</small></td>
+                    <td><strong>509</strong> <small>(43.7%)</small></td>
+                    <td><strong>36</strong> <small>(3.1%)</small></td>
+                    <td><strong>0</strong> <small>(0.0%)</small></td>
+                </tr><tr>
+                    <td style="text-align: left; font-weight: 600;">Mabisang Komunikasyon</td>
+                    <td><span class="subject-tag">Core</span></td>
+                    <td class="editable-cell" onclick="handleCellClick(19)">
+                        <strong>1199</strong> <br><small style="color: var(--text-muted)">(M:614 | F:585)</small>
+                    </td>
+                    <td><strong>759</strong> <small>(63.3%)</small></td>
+                    <td><strong>333</strong> <small>(27.8%)</small></td>
+                    <td><strong>46</strong> <small>(3.8%)</small></td>
+                    <td><strong>7</strong> <small>(0.6%)</small></td>
+                    <td><strong>1</strong> <small>(0.1%)</small></td>
+                </tr></tbody>
         </table>
     </div>
 
@@ -622,7 +1015,7 @@
         <div class="dev-modal">
             <h3>🔒 Developer Authentication</h3>
             <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;">
-                Enter Developer Password:
+                Enter Developer Password to unlock Developer Mode and edit system data:
             </p>
             <input type="password" id="devPassInput" placeholder="Enter password...">
             <div class="dev-modal-actions" style="margin-top:15px;">
@@ -635,10 +1028,11 @@
     <!-- Developer Male/Female Edit Modal -->
     <div class="dev-modal-overlay" id="devEditModal">
         <div class="dev-modal">
-            <h3>✏️ Adjust Male & Female Enrolment</h3>
+            <h3>✏️ Adjust Male &amp; Female Enrolment</h3>
             <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:12px;" id="editingSubjectLabel">
                 Subject: -
             </p>
+
             <div class="input-row">
                 <div class="input-group">
                     <label for="devMaleInput">Male (M:)</label>
@@ -649,9 +1043,11 @@
                     <input type="number" id="devFemaleInput" min="0" value="0" oninput="calculateLiveTotal()">
                 </div>
             </div>
+
             <div class="computed-preview">
                 Computed Total Enrolment: <span id="previewTotal">0</span>
             </div>
+
             <div class="dev-modal-actions">
                 <button class="dev-modal-btn dev-btn-cancel" onclick="closeDevEditModal()">Cancel</button>
                 <button class="dev-modal-btn dev-btn-confirm" onclick="applyEnrolmentUpdate()">Save Changes</button>
@@ -665,12 +1061,23 @@
     </footer>
 
     <script>
+        // Store password hash/check internal setting
         const DEV_PASS_REQUIRED = "P@55w0rd1234";
         let isDeveloperAuthenticated = false;
         let activeEditIndex = null;
 
         const rawData = [
+            { id: "bakery_operations", name: "Bakery Operations", cluster: "TVL", male: 24, female: 30, total: 54, advM: 22, advF: 28, advT: 50, benM: 2, benF: 2, benT: 4, conM: 0, conF: 0, conT: 0, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "creative_industries", name: "Creative Industries - Visual Arts", cluster: "Arts & Design", male: 16, female: 31, total: 47, advM: 13, advF: 25, advT: 38, benM: 3, benF: 6, benT: 9, conM: 0, conF: 0, conT: 0, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "epas", name: "Electronic Products Assembly & Servicing (EPAS)", cluster: "TVL", male: 0, female: 0, total: 0, advM: 0, advF: 0, advT: 0, benM: 0, benF: 0, benT: 0, conM: 0, conF: 0, conT: 0, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "fnb_operation", name: "Food and Beverage Operation", cluster: "TVL", male: 29, female: 25, total: 54, advM: 10, advF: 8, advT: 18, benM: 18, benF: 17, benT: 35, conM: 1, conF: 0, conT: 1, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "front_office", name: "Hotel Operations (Front Office Services)", cluster: "TVL", male: 68, female: 43, total: 111, advM: 34, advF: 22, advT: 56, benM: 20, benF: 13, benT: 33, conM: 5, conF: 3, conT: 8, devM: 1, devF: 0, devT: 1, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "housekeeping", name: "Hotel Operations (Housekeeping Services)", cluster: "TVL", male: 32, female: 51, total: 83, advM: 12, advF: 18, advT: 30, benM: 12, benF: 20, benT: 32, conM: 6, conF: 10, conT: 16, devM: 1, devF: 1, devT: 2, emgM: 1, emgF: 2, emgT: 3 },
+            { id: "illustration", name: "Illustration", cluster: "Arts & Design", male: 69, female: 27, total: 96, advM: 21, advF: 8, advT: 29, benM: 31, benF: 12, benT: 43, conM: 9, conF: 4, conT: 13, devM: 4, devF: 1, devT: 5, emgM: 4, emgF: 2, emgT: 6 },
+            { id: "mmaw", name: "Manual Metal Arc Welding (MMAW)", cluster: "TVL", male: 61, female: 0, total: 61, advM: 0, advF: 0, advT: 0, benM: 29, benF: 0, benT: 29, conM: 18, conF: 0, conT: 18, devM: 14, devF: 0, devT: 14, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "philippine_politics", name: "Philippine Politics and Governance", cluster: "HUMSS", male: 68, female: 134, total: 202, advM: 19, advF: 36, advT: 55, benM: 36, benF: 70, benT: 106, conM: 13, conF: 25, conT: 38, devM: 1, devF: 2, devT: 3, emgM: 0, emgF: 0, emgT: 0 },
             { id: "garments_artisanry", name: "Garments Artisanry", cluster: "TVL", male: 11, female: 16, total: 27, advM: 4, advF: 8, advT: 12, benM: 6, benF: 6, benT: 12, conM: 1, conF: 2, conT: 3, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
+            { id: "effective_communication", name: "Effective Communication", cluster: "Core", male: 590, female: 572, total: 1162, advM: 55, advF: 145, advT: 200, benM: 401, benF: 361, benT: 762, conM: 99, conF: 55, conT: 154, devM: 37, devF: 10, devT: 47, emgM: 2, emgF: 0, emgT: 2 },
             { id: "chemistry_1", name: "Chemistry 1", cluster: "Specialized", male: 13, female: 40, total: 53, advM: 9, advF: 8, advT: 17, benM: 4, benF: 31, benT: 35, conM: 0, conF: 1, conT: 1, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
             { id: "earth_space_science_1", name: "Earth and Space Science 1", cluster: "Specialized", male: 10, female: 39, total: 49, advM: 4, advF: 25, advT: 29, benM: 3, benF: 12, benT: 15, conM: 3, conF: 2, conT: 5, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
             { id: "finite_math_1", name: "Finite Mathematics 1", cluster: "Specialized", male: 73, female: 29, total: 102, advM: 2, advF: 2, advT: 4, benM: 65, benF: 27, benT: 92, conM: 6, conF: 0, conT: 6, devM: 0, devF: 0, devT: 0, emgM: 0, emgF: 0, emgT: 0 },
@@ -682,14 +1089,87 @@
             { id: "mabisang_komunikasyon", name: "Mabisang Komunikasyon", cluster: "Core", male: 614, female: 585, total: 1199, advM: 317, advF: 463, advT: 759, benM: 220, benF: 113, benT: 333, conM: 42, conF: 4, conT: 46, devM: 6, devF: 1, devT: 7, emgM: 1, emgF: 0, emgT: 1 }
         ];
 
-        let chartPerformance = null;
-        let chartGender = null;
+        let chartPerformance, chartGender;
 
         window.onload = function() {
             populateSubjectSelect();
             initCharts();
             updateDashboard();
         };
+
+        // Developer-Aligned Actual Enrollees Interactive Logic
+        function handleEnrolleeClick() {
+            const container = document.getElementById("enrollees-container");
+            
+            // If already in edit/input mode, ignore secondary clicks
+            if (container.querySelector("input")) return;
+
+            // Step 1: Check Developer Password Authentication State
+            if (!isDeveloperAuthenticated) {
+                // If developer mode is locked, trigger authentication modal
+                openDevAuthModal();
+                return;
+            }
+
+            // Step 2: Active Editable State when Developer Password is Verified
+            const valueSpan = document.getElementById("enrollees-value");
+            const currentValue = valueSpan.textContent.trim();
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = currentValue;
+            input.style.width = "280px";
+
+            valueSpan.replaceWith(input);
+            input.focus();
+            input.select();
+
+            const saveValue = () => {
+                const newValue = input.value.trim() || currentValue;
+                const newSpan = document.createElement("span");
+                newSpan.id = "enrollees-value";
+                newSpan.className = "info-number";
+                newSpan.textContent = newValue;
+
+                input.replaceWith(newSpan);
+            };
+
+            input.addEventListener("blur", saveValue);
+            input.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    saveValue();
+                }
+            });
+        }
+
+        function updateDeveloperUINavigation() {
+            const container = document.getElementById("enrollees-container");
+            const labelSpan = document.getElementById("enrollees-label");
+            const badge = document.getElementById('devAuthBadge');
+
+            if (isDeveloperAuthenticated) {
+                badge.classList.add('active');
+                badge.innerText = '🔓 Developer Mode: Unlocked';
+                container.classList.add('dev-unlocked');
+                labelSpan.textContent = "🔓 Actual School Enrolment Official Record (Editable Mode Active):";
+            } else {
+                badge.classList.remove('active');
+                badge.innerText = '🔒 Developer Mode: Locked';
+                container.classList.remove('dev-unlocked');
+                labelSpan.textContent = "🔒 Actual School Enrolment Official Record (Click to Unlock & Edit):";
+            }
+        }
+
+        function printFullReport() {
+            document.getElementById('clusterSelect').value = 'ALL';
+            populateSubjectSelect();
+            document.getElementById('subjectSelect').value = 'ALL';
+            updateDashboard();
+            
+            setTimeout(() => {
+                window.print();
+            }, 300);
+        }
 
         function handleClusterChange() {
             populateSubjectSelect();
@@ -730,7 +1210,12 @@
             const subjectVal = document.getElementById('subjectSelect').value;
             const metricsGrid = document.getElementById('metricsGrid');
 
-            metricsGrid.style.display = (clusterVal === "ALL" && subjectVal === "ALL") ? "none" : "grid";
+            // Hide summary metric cards when "All Domain Clusters" AND "All Subjects in Cluster" are selected
+            if (clusterVal === "ALL" && subjectVal === "ALL") {
+                metricsGrid.style.display = "none";
+            } else {
+                metricsGrid.style.display = "grid";
+            }
 
             const data = getFilteredData();
 
@@ -738,11 +1223,13 @@
                 acc.total += curr.total;
                 acc.male += curr.male;
                 acc.female += curr.female;
+                
                 acc.advT += curr.advT; acc.advM += curr.advM; acc.advF += curr.advF;
                 acc.benT += curr.benT; acc.benM += curr.benM; acc.benF += curr.benF;
                 acc.conT += curr.conT; acc.conM += curr.conM; acc.conF += curr.conF;
                 acc.devT += curr.devT; acc.devM += curr.devM; acc.devF += curr.devF;
                 acc.emgT += curr.emgT; acc.emgM += curr.emgM; acc.emgF += curr.emgF;
+                
                 return acc;
             }, {
                 total: 0, male: 0, female: 0,
@@ -753,19 +1240,24 @@
                 emgT: 0, emgM: 0, emgF: 0
             });
 
-            const totalDisplay = totals.total;
-            const calcPct = (val) => totalDisplay > 0 ? ((val / totalDisplay) * 100).toFixed(1) + '%' : '0%';
+            const totalEnroledDisplay = totals.total;
+            const calcPct = (val) => totalEnroledDisplay > 0 ? ((val / totalEnroledDisplay) * 100).toFixed(1) + '%' : '0%';
 
-            document.getElementById('mTotal').innerText = totalDisplay.toLocaleString();
+            document.getElementById('mTotal').innerText = totalEnroledDisplay.toLocaleString();
             document.getElementById('mGender').innerText = `M: ${totals.male.toLocaleString()} | F: ${totals.female.toLocaleString()}`;
+
             document.getElementById('mAdv').innerText = totals.advT.toLocaleString();
             document.getElementById('mAdvPct').innerText = calcPct(totals.advT);
+
             document.getElementById('mBench').innerText = totals.benT.toLocaleString();
             document.getElementById('mBenchPct').innerText = calcPct(totals.benT);
+
             document.getElementById('mConn').innerText = totals.conT.toLocaleString();
             document.getElementById('mConnPct').innerText = calcPct(totals.conT);
+
             document.getElementById('mDev').innerText = totals.devT.toLocaleString();
             document.getElementById('mDevPct').innerText = calcPct(totals.devT);
+
             document.getElementById('mEmg').innerText = totals.emgT.toLocaleString();
             document.getElementById('mEmgPct').innerText = calcPct(totals.emgT);
 
@@ -787,7 +1279,7 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } }
+                    plugins: { legend: { position: 'right' } }
                 }
             });
 
@@ -804,18 +1296,15 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } },
                     scales: {
-                        x: { stacked: false },
-                        y: { stacked: false, beginAtZero: true }
+                        x: { stacked: true },
+                        y: { stacked: true, beginAtZero: true }
                     }
                 }
             });
         }
 
         function updateCharts(totals) {
-            if (!chartPerformance || !chartGender) return;
-
             chartPerformance.data.datasets[0].data = [
                 totals.advT, totals.benT, totals.conT, totals.devT, totals.emgT
             ];
@@ -834,14 +1323,15 @@
             const tbody = document.getElementById('dataTableBody');
             tbody.innerHTML = '';
 
-            data.forEach((row) => {
-                const rawIdx = rawData.findIndex(r => r.id === row.id);
+            data.forEach((row, idx) => {
                 const tr = document.createElement('tr');
+                const rawIdx = rawData.findIndex(r => r.id === row.id);
+                const isEditable = (rawIdx >= 0 && rawIdx < rawData.length);
 
                 tr.innerHTML = `
                     <td style="text-align: left; font-weight: 600;">${row.name}</td>
                     <td><span class="subject-tag">${row.cluster}</span></td>
-                    <td class="editable-cell" onclick="handleCellClick(${rawIdx})">
+                    <td class="${isEditable ? 'editable-cell' : ''}" onclick="handleCellClick(${rawIdx})">
                         <strong>${row.total}</strong> <br><small style="color: var(--text-muted)">(M:${row.male} | F:${row.female})</small>
                     </td>
                     <td><strong>${row.advT}</strong> <small>(${row.total > 0 ? ((row.advT/row.total)*100).toFixed(1) : 0}%)</small></td>
@@ -854,6 +1344,7 @@
             });
         }
 
+        // Developer Session & Modal Functions
         function toggleDeveloperSession() {
             if (isDeveloperAuthenticated) {
                 isDeveloperAuthenticated = false;
@@ -866,6 +1357,7 @@
 
         function handleCellClick(index) {
             if (index < 0 || index >= rawData.length) return;
+
             activeEditIndex = index;
             if (!isDeveloperAuthenticated) {
                 openDevAuthModal();
@@ -874,7 +1366,9 @@
             }
         }
 
-        function handleSummaryCardClick() { handleCellClick(0); }
+        function handleSummaryCardClick() {
+            handleCellClick(0);
+        }
 
         function openDevAuthModal() {
             document.getElementById('devPassInput').value = '';
@@ -882,7 +1376,9 @@
             document.getElementById('devPassInput').focus();
         }
 
-        function closeDevAuthModal() { document.getElementById('devAuthModal').style.display = 'none'; }
+        function closeDevAuthModal() {
+            document.getElementById('devAuthModal').style.display = 'none';
+        }
 
         function verifyDeveloperPassword() {
             const enteredPass = document.getElementById('devPassInput').value;
@@ -890,19 +1386,25 @@
                 isDeveloperAuthenticated = true;
                 updateDeveloperUINavigation();
                 closeDevAuthModal();
-                if (activeEditIndex !== null) openDevEditModal(activeEditIndex);
+
+                if (activeEditIndex !== null) {
+                    openDevEditModal(activeEditIndex);
+                } else {
+                    alert('🔓 Developer authentication successful. Developer Mode is active for all editable fields, including Actual Enrollees.');
+                }
             } else {
-                alert('❌ Invalid Developer Password.');
+                alert('❌ Invalid Developer Password. Access denied.');
                 document.getElementById('devPassInput').value = '';
             }
         }
 
         function openDevEditModal(index) {
             const target = rawData[index];
-            document.getElementById('editingSubjectLabel').innerText = `Subject: ${target.name}`;
+            document.getElementById('editingSubjectLabel').innerText = `Subject (Row C${index + 2}): ${target.name}`;
             document.getElementById('devMaleInput').value = target.male;
             document.getElementById('devFemaleInput').value = target.female;
             calculateLiveTotal();
+
             document.getElementById('devEditModal').style.display = 'flex';
             document.getElementById('devMaleInput').focus();
         }
@@ -910,7 +1412,8 @@
         function calculateLiveTotal() {
             const m = parseInt(document.getElementById('devMaleInput').value, 10) || 0;
             const f = parseInt(document.getElementById('devFemaleInput').value, 10) || 0;
-            document.getElementById('previewTotal').innerText = (m + f).toLocaleString();
+            const total = m + f;
+            document.getElementById('previewTotal').innerText = total.toLocaleString();
         }
 
         function closeDevEditModal() {
@@ -920,42 +1423,27 @@
 
         function applyEnrolmentUpdate() {
             if (activeEditIndex === null) return;
+
             const newMale = parseInt(document.getElementById('devMaleInput').value, 10);
             const newFemale = parseInt(document.getElementById('devFemaleInput').value, 10);
+
             if (isNaN(newMale) || newMale < 0 || isNaN(newFemale) || newFemale < 0) {
-                alert('Please enter valid positive numbers.');
+                alert('Please enter valid positive numbers for Male and Female counts.');
                 return;
             }
+
             const target = rawData[activeEditIndex];
+            const newTotal = newMale + newFemale;
+
             target.male = newMale;
             target.female = newFemale;
-            target.total = newMale + newFemale;
+            target.total = newTotal;
+
             closeDevEditModal();
             updateDashboard();
-        }
-
-        function updateDeveloperUINavigation() {
-            const badge = document.getElementById('devAuthBadge');
-            if (isDeveloperAuthenticated) {
-                badge.classList.add('active');
-                badge.innerText = '🔓 Developer Mode: Unlocked';
-            } else {
-                badge.classList.remove('active');
-                badge.innerText = '🔒 Developer Mode: Locked';
-            }
-        }
-
-        function printFullReport() {
-            document.getElementById('clusterSelect').value = 'ALL';
-            populateSubjectSelect();
-            document.getElementById('subjectSelect').value = 'ALL';
-            updateDashboard();
-            setTimeout(() => { window.print(); }, 300);
-        }
-
-        function handleEnrolleeClick() {
-            if (!isDeveloperAuthenticated) openDevAuthModal();
+            alert(`Successfully updated Column C${activeEditIndex + 2} (${target.name}):\nMale: ${newMale} | Female: ${newFemale} | Total: ${newTotal}`);
         }
     </script>
-</body>
-</html>
+
+<script async="" src="./SMEA Term Report Dashboard - Don Vicente Rama Memorial National High School_files/hud" data-nf-variant="public" data-netlify-site-id="b30b1c1e-3f5b-472c-bc06-25e7e340d263" data-app-host="app.netlify.com"></script>
+<iframe id="nl-badge-frame" title="Powered by Netlify" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: transparent; color-scheme: dark; z-index: 2147483645; width: 197px; height: 64px; clip-path: path(&quot;M 3 3 H 184 V 51 H 3 Z&quot;);" data-nl-ready="1" src="./SMEA Term Report Dashboard - Don Vicente Rama Memorial National High School_files/saved_resource.html"></iframe></body></html>
